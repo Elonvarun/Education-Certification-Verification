@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        .status {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .valid { background: #d4edda; color: #155724; }
+        .invalid { background: #f8d7da; color: #721c24; }
+        .details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin: 20px 0;
+        }
+        .details p {
+            margin: 12px 0;
+            font-size: 1.1rem;
+        }
+        .details strong { color: #2c3e50; }
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">📜</div>
+    <h1>Certificate Verification</h1>
+
+    <div class="status {% if is_valid %}valid{% else %}invalid{% endif %}">
+        {% if is_valid %}
+            ✓ Verified Successfully
+        {% else %}
+            ✗ Not Found / Invalid
+        {% endif %}
+    </div>
+
+    {% if certificate %}
+    <div class="details">
+        <p><strong>School/Institution:</strong> {{ certificate.school_name }}</p>
+        <p><strong>Certificate ID:</strong> {{ certificate.certificate_id }}</p>
+        <p><strong>Student ID:</strong> {{ certificate.student_id }}</p>
+        <p><strong>Certificate:</strong> {{ certificate.certificate_name }}</p>
+        <p><strong>Issue Date:</strong> {{ certificate.issue_date }}</p>
+        <p><strong>Hash (for authenticity):</strong> <small>{{ certificate.hashcode }}</small></p>
+    </div>
+    {% endif %}
+
+    <p class="footer">Powered by Your Institution • Verified on {{ current_date|default:"February 12, 2026" }}</p>
+</div>
+
+</body>
+</html>

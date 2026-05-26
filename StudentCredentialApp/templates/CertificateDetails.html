@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Details</title>
+</head>
+<body>
+    <h1>Certificate Details</h1>
+    
+    <h3>Student ID: {{ student_id }}</h3>
+    <h3>Certificate Name: {{ certificate_name }}</h3>
+    <h3>Issue Date: {{ issue_date }}</h3>
+    <h3>File Name: {{ filename }}</h3>
+    <h3>Hashcode: {{ hashcode }}</h3>
+    
+    <p>Scan this QR code to download the certificate:</p>
+    <img src="{{ qr_code_url }}" alt="QR Code" style="width: 200px; height: 200px;">
+    
+    <br><br>
+    <a href="/certificate/{{ certificate_id }}/" download>Click here to download the certificate</a>
+</body>
+</html>

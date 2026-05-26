@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate QR Code</title>
+    <link rel="stylesheet" href="{% static 'your_styles.css' %}">  <!-- reuse your styles if possible -->
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #333; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+        .success { color: #27ae60; font-size: 1.4rem; margin-bottom: 20px; }
+        .qr-container { margin: 30px 0; }
+        .qr-img { max-width: 280px; border: 10px solid #eee; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+        .details { margin: 20px 0; text-align: left; background: #f9f9f9; padding: 20px; border-radius: 10px; }
+        .btn { display: inline-block; padding: 14px 30px; background: #3498db; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; margin: 10px; transition: all 0.3s; }
+        .btn:hover { background: #2980b9; transform: translateY(-2px); }
+        .download-btn { background: #27ae60; }
+        .download-btn:hover { background: #219653; }
+        .error { color: #c0392b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    {% if success %}
+        <h2 class="success">Certificate Uploaded Successfully!</h2>
+        
+        <div class="details">
+            <p><strong>Certificate ID:</strong> {{ certificate_id }}</p>
+            <p><strong>Student ID:</strong> {{ sid }}</p>
+            <p><strong>Certificate:</strong> {{ certificate_name }}</p>
+            <p><strong>Issue Date:</strong> {{ issue_date }}</p>
+            <p><strong>Hash:</strong> {{ hashcode }}</p>
+        </div>
+
+        <div class="qr-container">
+            <h3>QR Code for Verification</h3>
+            <p>Scan this QR to verify the certificate</p>
+            <img src="data:image/png;base64,{{ qr_base64 }}" alt="QR Code" class="qr-img">
+        </div>
+
+        <a href="{% url 'download_qr' certificate_id %}" class="btn download-btn">⬇️ Download QR Code</a>
+        <a href="{% url 'UploadCertificate' %}" class="btn">Upload Another Certificate</a>
+    
+    {% elif error %}
+        <h2 class="error">{{ error }}</h2>
+        <a href="{% url 'UploadCertificate' %}" class="btn">Go Back to Upload</a>
+    {% endif %}
+</div>
+
+</body>
+</html>

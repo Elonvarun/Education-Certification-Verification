@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+</head>
+<body>
+    <h1>Student Details</h1>
+
+    {% if student_details %}
+        <table border="1">
+            <tr>
+                <th>Student ID</th>
+                <th>Certificate</th>
+                <th>Issue Date</th>
+                <th>Hashcode</th>
+            </tr>
+            <tr>
+                <td>{{ student_details.sid }}</td>
+                <td>{{ student_details.certificate }}</td>
+                <td>{{ student_details.issue_date }}</td>
+                <td>{{ student_details.hashcode }}</td>
+            </tr>
+        </table>
+    {% else %}
+        <p>No student details found.</p>
+    {% endif %}
+</body>
+</html>

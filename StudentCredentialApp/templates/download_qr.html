@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download QR Code</title>
+</head>
+
+<body>
+    <h1>Download Your QR Code</h1>
+
+    {% if qr_code_path %}
+    <h3>QR Code for the Student</h3>
+    <img src="{{ qr_code_path }}" alt="QR Code">
+    <p>You can scan this QR code to view the student's details.</p>
+    <a href="{{ qr_code_path }}" download>Download QR Code</a>
+    {% endif %}
+
+    <p>Error: QR Code not found.</p>
+    {% endif %}
+</body>
+
+</html>

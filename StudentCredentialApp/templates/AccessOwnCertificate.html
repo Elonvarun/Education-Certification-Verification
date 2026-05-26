@@ -1,0 +1,1310 @@
+{% load static %}
+<html>
+<head>
+<title>Educational Qualifications Management and Verification to Counter Forgery</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    /* Base styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        background-attachment: fixed;
+    }
+
+    #wrapper {
+        max-width: 100%;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Header styles */
+    #header {
+        background: linear-gradient(90deg, rgba(54, 48, 176, 1) 28%, rgba(9, 9, 121, 1) 41%, rgba(0, 212, 255, 1) 100%);
+        background-size: cover;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+
+    #header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('{% static "images/pattern.png" %}');
+        opacity: 0.1;
+        z-index: 1;
+    }
+
+    #logo {
+        position: relative;
+        z-index: 2;
+    }
+
+    #logo h1 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #fcfaf6;
+    }
+
+    .marquee-container {
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 10px 0;
+        border-radius: 50px;
+        margin-top: 15px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    marquee {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #FFC0CB;
+    }
+
+    /* Navigation styles */
+    #menu {
+        background: linear-gradient(90deg, rgba(54, 48, 176, 1) 28%, rgba(9, 9, 121, 1) 41%, rgba(0, 212, 255, 1) 100%);
+        padding: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    #menu ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+    }
+
+    #menu li {
+        margin: 0;
+    }
+
+    #menu a {
+        display: flex;
+        align-items: center;
+        padding: 18px 25px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #menu a:last-child {
+        border-right: none;
+    }
+
+    #menu a::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    #menu a:hover::before {
+        left: 100%;
+    }
+
+    #menu a:hover {
+        background: rgba(52, 152, 219, 0.3);
+        transform: translateY(-2px);
+    }
+
+    /* Active menu item */
+    #menu a.active {
+        background: rgba(52, 152, 219, 0.5);
+        box-shadow: inset 0 -3px 0 #3498db;
+    }
+
+    #menu a.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 6px solid #3498db;
+    }
+
+    /* Menu icons */
+    .menu-icon {
+        margin-right: 8px;
+        font-size: 1.1rem;
+        width: 20px;
+        text-align: center;
+    }
+
+    /* Main content styles */
+    #page {
+        padding: 40px 20px;
+        background: url('{% static "images/login-bg.jpg" %}') no-repeat center center;
+        background-size: cover;
+        position: relative;
+        min-height: calc(100vh - 200px);
+    }
+
+    #page::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(249, 251, 252, 0.9);
+        z-index: 1;
+    }
+
+    #content {
+        position: relative;
+        z-index: 2;
+        max-width: 12000px;
+        margin: 0 auto;
+    }
+
+    .post {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transform: translateY(0);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .post:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .title {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .title h2 {
+        font-size: 2rem;
+        color: #2c3e50;
+        margin-bottom: 12px;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+
+    .title h2::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 4px;
+        background: linear-gradient(135deg, #3498db, #2c3e50);
+        border-radius: 2px;
+    }
+
+    .entry {
+        text-align: center;
+    }
+
+    .message-box {
+        background: linear-gradient(135deg, #3498db, #2c3e50);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: transparent;
+        border-radius: 15px;
+        overflow: hidden;
+        min-width: 1200px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .data-table thead {
+        background: #3498db;
+        position: relative;
+    }
+
+    .data-table th {
+        color: white;
+        padding: 18px 16px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: none;
+        position: relative;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .data-table th:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+    }
+
+    .data-table th::after {
+        content: '';
+        position: absolute;
+        bottom: 8px;
+        left: 16px;
+        right: 16px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+    }
+
+    .data-table tbody tr {
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        border-bottom: 1px solid rgba(52, 152, 219, 0.1);
+        position: relative;
+        background: #3498db;
+    }
+
+    .data-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .data-table td {
+        padding: 16px;
+        color: #2c3e50;
+        font-size: 2rem;
+        font-weight: 500;
+        border: none;
+        vertical-align: middle;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    /* Specific column styling */
+    .data-table td:nth-child(1) { /* University Name */
+        min-width: 150px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .data-table td:nth-child(2) { /* Certificate ID */
+        min-width: 120px;
+        font-family: monospace;
+        background: #f8f9fa;
+        font-weight: 600;
+    }
+
+    .data-table td:nth-child(3) { /* Student ID */
+        min-width: 100px;
+        font-family: monospace;
+        background: #f8f9fa;
+    }
+
+    .data-table td:nth-child(4) { /* Certificate Details */
+        min-width: 200px;
+        max-width: 250px;
+        word-wrap: break-word;
+    }
+
+    .data-table td:nth-child(5) { /* Issue Date */
+        min-width: 120px;
+        color: #7f8c8d;
+    }
+
+    .data-table td:nth-child(6) { /* File Name */
+        min-width: 150px;
+        font-family: monospace;
+        font-size: 1.2rem;
+    }
+
+    .data-table td:nth-child(7) { /* Hashcode */
+        min-width: 180px;
+        font-family: monospace;
+        font-size: 1.2rem;
+        color: #e74c3c;
+        background: #fff5f5;
+        word-break: break-all;
+    }
+
+    .data-table td:nth-child(8) { /* Certificate Image */
+        text-align: center;
+        min-width: 150px;
+    }
+
+    .data-table td:nth-child(9) { /* QR Code */
+        text-align: center;
+        min-width: 120px;
+    }
+
+    .data-table tbody tr:hover td {
+        color: #2c3e50;
+        transform: translateX(2px);
+    }
+
+    .data-table tbody tr:hover td:first-child {
+        color: #3498db;
+    }
+
+    /* Certificate image styling */
+    .certificate-img {
+        width: 100px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 2px solid #e0e0e0;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: block;
+        margin: 0 auto 5px;
+    }
+
+    .certificate-img:hover {
+        transform: scale(1.1);
+        border-color: #3498db;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 5;
+    }
+
+    /* QR Code styling */
+    .qr-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: contain;
+        border: 2px solid #e0e0e0;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: block;
+        margin: 0 auto 5px;
+    }
+
+    .qr-img:hover {
+        transform: scale(1.1);
+        border-color: #3498db;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Action buttons */
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 15px;
+        margin: 3px;
+        border: none;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: white;
+        min-width: 90px;
+        gap: 5px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .action-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .action-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .view-cert-btn {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+    }
+
+    .view-cert-btn:hover {
+        background: linear-gradient(135deg, #2980b9, #3498db);
+    }
+
+    .download-cert-btn {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+    }
+
+    .download-cert-btn:hover {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+
+    .download-qr-btn {
+        background: linear-gradient(135deg, #e67e22, #f39c12);
+    }
+
+    .download-qr-btn:hover {
+        background: linear-gradient(135deg, #f39c12, #e67e22);
+    }
+
+    /* Button container */
+    .btn-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-row {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* Modal styles */
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.98);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .modal.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-content {
+        max-width: 98vw;
+        max-height: 98vh;
+        position: relative;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        transform: scale(0.8);
+        transition: transform 0.3s ease;
+        overflow: auto;
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .modal.show .modal-content {
+        transform: scale(1);
+    }
+
+    .modal-img {
+        max-width: 100%;
+        max-height: 85vh;
+        border-radius: 15px;
+        display: block;
+        margin: 0 auto;
+        transition: transform 0.1s ease;
+        cursor: zoom-in;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-close {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        width: 45px;
+        height: 45px;
+        background: #e74c3c;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        z-index: 1002;
+    }
+
+    .modal-close:hover {
+        background: #c0392b;
+        transform: rotate(90deg) scale(1.1);
+    }
+
+    .modal-controls {
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 15px 30px;
+        border-radius: 60px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        z-index: 1001;
+    }
+
+    .modal-zoom-in,
+    .modal-zoom-out,
+    .modal-reset,
+    .modal-download-btn {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        min-width: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .modal-zoom-in:hover,
+    .modal-zoom-out:hover,
+    .modal-reset:hover,
+    .modal-download-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-reset {
+        background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    }
+
+    .modal-reset:hover {
+        background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+    }
+
+    .modal-download-btn {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+    }
+
+    .modal-download-btn:hover {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+
+    /* Full screen hint */
+    .fullscreen-hint {
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        z-index: 1003;
+    }
+
+    .modal:hover .fullscreen-hint {
+        opacity: 1;
+    }
+
+    /* Alternating row colors */
+    .data-table tbody tr:nth-child(even) {
+        background: linear-gradient(90deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+    }
+
+    .data-table tbody tr:nth-child(even):hover {
+        background: linear-gradient(135deg, #e8f4fc 0%, #d6eaf8 50%, #e8f4fc 100%);
+    }
+
+    /* Status indicator for accessible certificates */
+    .access-granted::before {
+        content: '✅';
+        margin-right: 5px;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 1024px) {
+        .table-container {
+            margin: 25px 0;
+            border-radius: 12px;
+        }
+        
+        .data-table {
+            min-width: 1300px;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 14px 12px;
+            font-size: 0.85rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        #header {
+            padding: 25px 15px;
+        }
+
+        #logo h1 {
+            font-size: 1.8rem;
+        }
+
+        #menu ul {
+            flex-direction: column;
+        }
+
+        #menu a {
+            padding: 15px;
+            text-align: center;
+            justify-content: center;
+            border-right: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #menu a:last-child {
+            border-bottom: none;
+        }
+
+        .post {
+            padding: 30px 25px;
+        }
+
+        .title h2 {
+            font-size: 1.7rem;
+        }
+
+        .table-container {
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .data-table {
+            min-width: 1200px;
+        }
+        
+        .data-table th {
+            padding: 12px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .data-table td {
+            padding: 12px 10px;
+            font-size: 0.8rem;
+        }
+
+        .certificate-img,
+        .qr-img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            min-width: 75px;
+        }
+
+        .modal-controls {
+            bottom: -20px;
+            padding: 12px 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 95%;
+            gap: 8px;
+        }
+        
+        .modal-zoom-in,
+        .modal-zoom-out,
+        .modal-reset,
+        .modal-download-btn {
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            min-width: 60px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .post {
+            padding: 25px 20px;
+        }
+
+        .title h2 {
+            font-size: 1.5rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 10px 8px;
+            font-size: 0.75rem;
+        }
+
+        .certificate-img,
+        .qr-img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            min-width: 65px;
+        }
+
+        .modal-controls {
+            bottom: -15px;
+            gap: 5px;
+            padding: 10px 15px;
+        }
+        
+        .modal-zoom-in,
+        .modal-zoom-out,
+        .modal-reset,
+        .modal-download-btn {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            min-width: 45px;
+        }
+
+        .btn-row {
+            flex-direction: column;
+            gap: 3px;
+        }
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .post {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Scrollbar styling */
+    .table-container::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .table-container::-webkit-scrollbar-track {
+        background: rgba(52, 152, 219, 0.1);
+        border-radius: 10px;
+    }
+
+    .table-container::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #3498db, #2c3e50);
+        border-radius: 10px;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .table-container::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #2980b9, #34495e);
+    }
+
+    /* Loading animation for buttons */
+    .action-btn.loading {
+        position: relative;
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    .action-btn.loading::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        top: 50%;
+        left: 50%;
+        margin-left: -8px;
+        margin-top: -8px;
+        border: 2px solid transparent;
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Add active class to current page menu item
+        const currentPath = window.location.pathname;
+        const menuLinks = document.querySelectorAll('#menu a');
+        
+        menuLinks.forEach(link => {
+            if (link.getAttribute('href') === '{% url "AccessOwnCertificate" %}') {
+                link.classList.add('active');
+            }
+        });
+
+        // Create modal container for full-page view
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <div class="fullscreen-hint">🔍 Use mouse wheel or buttons to zoom | Double-click to toggle zoom</div>
+                <img class="modal-img" src="" alt="Full size view">
+                <div class="modal-controls">
+                    <button class="modal-zoom-in" title="Zoom In (Ctrl +)">🔍+</button>
+                    <button class="modal-zoom-out" title="Zoom Out (Ctrl -)">🔍-</button>
+                    <button class="modal-reset" title="Reset Zoom (Ctrl 0)">⟲ Reset</button>
+                    <button class="modal-download-btn" title="Download Certificate">
+                        <span>📥</span> Download
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const modalImg = modal.querySelector('.modal-img');
+        const modalClose = modal.querySelector('.modal-close');
+        const modalDownloadBtn = modal.querySelector('.modal-download-btn');
+        const zoomInBtn = modal.querySelector('.modal-zoom-in');
+        const zoomOutBtn = modal.querySelector('.modal-zoom-out');
+        const resetBtn = modal.querySelector('.modal-reset');
+        
+        let currentZoom = 1;
+        const zoomStep = 0.1;
+        const maxZoom = 3;
+        const minZoom = 0.5;
+        let currentImageSrc = '';
+        let currentFileName = '';
+
+        // Function to open modal in full-page view
+        function openModal(src, fileName) {
+            currentImageSrc = src;
+            currentFileName = fileName || 'certificate.jpg';
+            modalImg.src = src;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Reset zoom when opening new image
+            currentZoom = 1;
+            modalImg.style.transform = `scale(${currentZoom})`;
+        }
+
+        // Function to close modal
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+            currentZoom = 1;
+            modalImg.style.transform = `scale(${currentZoom})`;
+        }
+
+        // Zoom functions
+        function zoomIn() {
+            if (currentZoom < maxZoom) {
+                currentZoom += zoomStep;
+                modalImg.style.transform = `scale(${currentZoom})`;
+            }
+        }
+
+        function zoomOut() {
+            if (currentZoom > minZoom) {
+                currentZoom -= zoomStep;
+                modalImg.style.transform = `scale(${currentZoom})`;
+            }
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            modalImg.style.transform = `scale(${currentZoom})`;
+        }
+
+        // Download function
+        function downloadImage(src, fileName) {
+            // Create a temporary link and trigger download
+            const link = document.createElement('a');
+            link.href = src;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show feedback (optional)
+            const btn = event?.target?.closest('button');
+            if (btn) {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✓ Downloaded!';
+                btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            }
+        }
+
+        // Add zoom controls
+        zoomInBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            zoomIn();
+        });
+
+        zoomOutBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            zoomOut();
+        });
+
+        resetBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            resetZoom();
+        });
+
+        // Add download functionality to modal button
+        modalDownloadBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            downloadImage(currentImageSrc, currentFileName);
+        });
+
+        // Close modal on click outside or close button
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal || e.target === modalClose) {
+                closeModal();
+            }
+        });
+
+        // Prevent closing when clicking on modal content
+        modal.querySelector('.modal-content').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                closeModal();
+            }
+            
+            // Keyboard shortcuts for zoom when modal is open
+            if (modal.classList.contains('show')) {
+                if (e.key === '+' || e.key === '=' || (e.ctrlKey && e.key === '=')) {
+                    e.preventDefault();
+                    zoomIn();
+                } else if (e.key === '-' || e.key === '_' || (e.ctrlKey && e.key === '-')) {
+                    e.preventDefault();
+                    zoomOut();
+                } else if (e.key === '0' || (e.ctrlKey && e.key === '0')) {
+                    e.preventDefault();
+                    resetZoom();
+                }
+            }
+        });
+
+        // Mouse wheel zoom
+        modalImg.addEventListener('wheel', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.deltaY < 0) {
+                zoomIn();
+            } else {
+                zoomOut();
+            }
+        });
+
+        // Add double-click to zoom on image
+        modalImg.addEventListener('dblclick', function(e) {
+            e.preventDefault();
+            if (currentZoom === 1) {
+                zoomIn();
+            } else {
+                resetZoom();
+            }
+        });
+
+        // Function to handle view button click
+        function handleViewCertificate(imgElement) {
+            const imgSrc = imgElement.src;
+            const fileName = imgElement.getAttribute('data-filename') || 'certificate.jpg';
+            openModal(imgSrc, fileName);
+        }
+
+        // Function to handle download button click
+        function handleDownloadCertificate(imgElement) {
+            const imgSrc = imgElement.src;
+            const fileName = imgElement.getAttribute('data-filename') || 'certificate.jpg';
+            downloadImage(imgSrc, fileName);
+        }
+
+        // Add click functionality to certificate images (for backward compatibility)
+        const certificateImages = document.querySelectorAll('.certificate-img');
+        certificateImages.forEach(img => {
+            img.addEventListener('click', function(e) {
+                e.stopPropagation();
+                handleViewCertificate(this);
+            });
+        });
+
+        // Add click functionality to QR code images
+        const qrImages = document.querySelectorAll('.qr-img');
+        qrImages.forEach(img => {
+            img.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const fileName = this.getAttribute('data-filename') || 'qrcode.png';
+                openModal(this.src, fileName);
+            });
+        });
+
+        // Add click functionality for view buttons
+        const viewCertBtns = document.querySelectorAll('.view-cert-btn');
+        viewCertBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Find the associated certificate image in the same row/cell
+                const cell = this.closest('td');
+                const certImg = cell?.querySelector('.certificate-img');
+                
+                if (certImg) {
+                    handleViewCertificate(certImg);
+                } else {
+                    // Fallback: try to get data attributes
+                    const imgSrc = this.getAttribute('data-img-src');
+                    const fileName = this.getAttribute('data-filename') || 'certificate.jpg';
+                    
+                    if (imgSrc) {
+                        openModal(imgSrc, fileName);
+                    }
+                }
+            });
+        });
+
+        // Add click functionality for download buttons
+        const downloadCertBtns = document.querySelectorAll('.download-cert-btn');
+        downloadCertBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Find the associated certificate image in the same row/cell
+                const cell = this.closest('td');
+                const certImg = cell?.querySelector('.certificate-img');
+                
+                if (certImg) {
+                    handleDownloadCertificate(certImg);
+                } else {
+                    // Fallback: try to get data attributes
+                    const imgSrc = this.getAttribute('data-img-src');
+                    const fileName = this.getAttribute('data-filename') || 'certificate.jpg';
+                    
+                    if (imgSrc) {
+                        downloadImage(imgSrc, fileName);
+                    }
+                }
+            });
+        });
+
+        // Add click functionality for QR download buttons
+        const downloadQrBtns = document.querySelectorAll('.download-qr-btn');
+        downloadQrBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Find the associated QR image in the same row/cell
+                const cell = this.closest('td');
+                const qrImg = cell?.querySelector('.qr-img');
+                
+                if (qrImg) {
+                    const imgSrc = qrImg.src;
+                    const fileName = qrImg.getAttribute('data-filename') || 'qrcode.png';
+                    downloadImage(imgSrc, fileName);
+                } else {
+                    // Fallback: try to get data attributes
+                    const qrSrc = this.getAttribute('data-qr-src');
+                    const fileName = this.getAttribute('data-filename') || 'qrcode.png';
+                    
+                    if (qrSrc) {
+                        downloadImage(qrSrc, fileName);
+                    }
+                }
+            });
+        });
+
+        // Add sort functionality to table headers
+        const tableHeaders = document.querySelectorAll('.data-table th');
+        tableHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const table = this.closest('table');
+                const columnIndex = Array.from(this.parentElement.children).indexOf(this);
+                const rows = Array.from(table.querySelectorAll('tbody tr'));
+                
+                rows.sort((a, b) => {
+                    const aText = a.children[columnIndex].textContent.trim();
+                    const bText = b.children[columnIndex].textContent.trim();
+                    return aText.localeCompare(bText);
+                });
+                
+                const tbody = table.querySelector('tbody');
+                rows.forEach(row => tbody.appendChild(row));
+            });
+        });
+
+        // Add touch support for mobile pinch zoom
+        let touchStartDistance = 0;
+        
+        modalImg.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 2) {
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                touchStartDistance = Math.hypot(
+                    touch2.pageX - touch1.pageX,
+                    touch2.pageY - touch1.pageY
+                );
+            }
+        });
+
+        modalImg.addEventListener('touchmove', function(e) {
+            if (e.touches.length === 2) {
+                e.preventDefault();
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const touchDistance = Math.hypot(
+                    touch2.pageX - touch1.pageX,
+                    touch2.pageY - touch1.pageY
+                );
+                
+                if (touchDistance > touchStartDistance + 10) {
+                    zoomIn();
+                    touchStartDistance = touchDistance;
+                } else if (touchDistance < touchStartDistance - 10) {
+                    zoomOut();
+                    touchStartDistance = touchDistance;
+                }
+            }
+        });
+
+        // Add loading animation to buttons when clicked
+        function addLoadingAnimation(btn) {
+            btn.classList.add('loading');
+            setTimeout(() => {
+                btn.classList.remove('loading');
+            }, 1000);
+        }
+
+        // Apply loading animation to all action buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                addLoadingAnimation(this);
+            });
+        });
+    });
+</script>
+</head>
+<body>
+    <div id="wrapper">
+        <div id="header">
+            <div id="logo">
+                <h1>Educational Qualifications Management and Verification to Counter Forgery</h1>
+                <div class="marquee-container">
+                    <marquee>Credential Verification for Hiring Processes</marquee>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu">
+            <ul>
+                <li><a href="{% url 'ViewDetails' %}">
+                    <span class="menu-icon">👤</span>
+                    View Your Details
+                </a></li>
+                <li><a href="{% url 'AccessOwnCertificate' %}" class="active">
+                    <span class="menu-icon">📜</span>
+                    Access Your Certificates
+                </a></li>
+                <li><a href="{% url 'GrantAccess' %}">
+                    <span class="menu-icon">🔐</span>
+                    View Access Request
+                </a></li>
+                <li><a href="/">
+                    <span class="menu-icon">🚪</span>
+                    Logout
+                </a></li>
+            </ul>
+        </div>
+
+        <div id="page">
+            <div id="content">
+                <div class="post">
+                    <div class="title">
+                        <h2>Access Certificate Screen</h2>
+                    </div>
+                    <div class="entry">
+                        {% if data %}
+                        <div class="table-container">
+                            {{ data|safe }}
+                        </div>
+                        {% else %}
+                        <div class="message-box">
+                            No certificate data available.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
